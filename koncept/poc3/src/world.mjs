@@ -13,8 +13,8 @@ export class Island {
 export const RING = [["count", 1.4, 0xf4d58a], ["color", 0.5, 0xffc0d8], ["shape", 2.6, 0xbfe3ff], ["size", 1.0, 0xffe07a], ["animal", 0.4, 0xd8c08a], ["music", 2.2, 0xd9c4ff], ["mix", 1.6, 0xf3efe6], ["number", 3.0, 0xffcf9a]];
 // Fjolleøerne ligger i en ring uden om. Dertil kommer man med prutkraft
 export const RING2 = [["act", 1.2, 0xffd0e4], ["bean", 0.6, 0xd6efa0], ["dress", 2.0, 0xd9ccff], ["hide", 1.0, 0xf4d58a], ["abc", 2.4, 0xbfe3ff], ["most", 0.8, 0xffcfa8], ["feel", 1.8, 0xffe07a], ["spell", 2.8, 0xc8f0dc]];
-// To øer længst ude: popcornvognen og Rulles store, åbne køreplads
-export const RING3 = [["pop", 1.4, 0xffe2a0, -1, 10], ["rulle", 0.8, 0xf6d9a8, 1, 13], ["brand", 1.2, 0xf2c896, -3, 13], ["politi", 0.6, 0xf0d79a, 3, 13], ["tog", 1.6, 0xd9e6b0, -5, 13], ["dans", 1.0, 0xe3d3f5, 5, 13], ["vaerk", 1.3, 0xffd9c2, -7, 10], ["bad", 1.0, 0xffe3b0, 7, 10]];
+// Øerne længst ude: de ekstra lege. Piraternes hav ligger yderst (sidste tal er afstanden fra midten)
+export const RING3 = [["pop", 1.4, 0xffe2a0, -1, 10], ["rulle", 0.8, 0xf6d9a8, 1, 13], ["brand", 1.2, 0xf2c896, -3, 13], ["politi", 0.6, 0xf0d79a, 3, 13], ["tog", 1.6, 0xd9e6b0, -5, 13], ["dans", 1.0, 0xe3d3f5, 5, 13], ["vaerk", 1.3, 0xffd9c2, -7, 10], ["bad", 1.0, 0xffe3b0, 7, 10], ["pirat", 0.9, 0xffe0a0, 0, 13, 106]];
 const RAD3 = 92, RAD2 = 66, RAD = 38, top = null, back = null; let plazas = [];
 export function pathD(x, z) { let m = 9; for (const p of plazas) m = min(m, max(0, hypot((x - p.x) / p.k, z - p.z) - p.r)); return m + 0.25 * sin(x * 2.1) * sin(z * 1.7); }
 export function makeWorld(scene) {
@@ -180,7 +180,7 @@ transformed.xz+=bd*h*h;transformed.y*=1.-min(.78,dn*.7);transformed+=aP.xyz;vC=m
   W.gust ||= { value: 0 }; bakeLeaves(); grass(hub, world, 0, 0, 70); for (const I of inner) grass(I, par(I), 0, 0, 58);
   // ---- fjolleøerne bygges til sidst, så de første øer ser ud præcis som før. Detaljerne skjules, når man er langt væk
   leafSets.clear(); W.outer = RING2.map(([id, y, sandCol], i) => { const a = PI - (i * PI) / 4, I = new Island(sin(a) * RAD2, y, cos(a) * RAD2, 10, { hill: 0.08, id, a0: a, sandCol, outer: 1 }), g = (I.g = new T.Group()); world.add(g); W.isle[id] = I; W.islands.push(I); W.play.push(I); plazas.push({ x: I.x, z: I.z, r: 6.7, k: 1 }); return I; });
-  for (const [id, y, sandCol, s, r] of RING3) { const a = PI + (s * PI) / 8, I = new Island(sin(a) * RAD3, y, cos(a) * RAD3, r, { hill: 0.08, id, a0: a, sandCol, outer: 1 }); I.g = new T.Group(); world.add(I.g); W.isle[id] = I; W.islands.push(I); W.play.push(I); W.outer.push(I); plazas.push({ x: I.x, z: I.z, r: r > 11 ? 10 : 7.2, k: 1 }); }
+  for (const [id, y, sandCol, s, r, rad = RAD3] of RING3) { const a = PI + (s * PI) / 8, I = new Island(sin(a) * rad, y, cos(a) * rad, r, { hill: 0.08, id, a0: a, sandCol, outer: 1 }); I.g = new T.Group(); world.add(I.g); W.isle[id] = I; W.islands.push(I); W.play.push(I); W.outer.push(I); plazas.push({ x: I.x, z: I.z, r: r > 11 ? 10 : 7.2, k: 1 }); }
   W.outer.forEach((I, i) => {
     const g = I.g, P = (x, z) => at(I, (x * I.r) / 10, (z * I.r) / 10), t = (x, z, s) => tree(I, ...P(x, z), s, g), b = (x, z, r) => bush(I, ...P(x, z), r, g); body(I, g, 0, 0, { mid: 1, layers: 5, sand: (x, z) => smooth(1.25, 0.85, pathD(x, z)), sandCol: I.sandCol });
     if (i % 2) { t(-8.1, -3.4, 0.95); t(8.2, -3.2, 0.85); b(-3.2, -8.3, 0.8); b(3.4, -8.2, 0.7); } else { t(-7.6, -5, 1.05); b(8.3, -2.4, 0.75); b(0.4, -8.4, 0.85); const [x, z] = P(6.4, -6.6); mill(I, x, z, 0.62, I.a0 + PI, g); } b(-8.4, 2.4, 0.65); b(8.4, 2.6, 0.6); put(shroom, I, [[((i % 2 ? 7.1 : -7.1) * I.r) / 10, (4.6 * I.r) / 10, 0.72]]); fall(I, atan2(cos(I.a0), sin(I.a0)) + (i % 2 ? 1.35 : -1.35), 1.1, g);

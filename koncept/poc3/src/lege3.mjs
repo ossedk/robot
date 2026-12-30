@@ -6,7 +6,7 @@ import { PIC } from "./billeder.mjs";
 import { LEN } from "./audio.mjs";
 import { Game, shuf } from "./lege.mjs";
 import { Rulle, Sille, Rain, kernelM, popM, popCart, plate, boldM3, pil } from "./rulle.mjs";
-export const BONUS = ["pop", "rulle", "bad", "vaerk", "dans", "brand", "politi", "tog"], BKEY = ["Semicolon", "Quote", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP", "BracketLeft"], BLAB = ["Æ", "Ø", "Y", "U", "I", "O", "P", "Å"];
+export const BONUS = ["pop", "rulle", "bad", "vaerk", "dans", "brand", "politi", "tog", "pirat"], BKEY = ["Semicolon", "Quote", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP", "BracketLeft", "Digit4"], BLAB = ["Æ", "Ø", "Y", "U", "I", "O", "P", "Å", "4"];
 const RND = Math.random;
 
 // 1 ---- popcorn: hvert tryk popper ét majskorn, og vi tæller sammen

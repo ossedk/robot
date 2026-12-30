@@ -5,13 +5,13 @@ To spil med de samme robotter. Åbn index.html i roden: den viser to store bille
 | Spil | Adresse | Hvad er det |
 | --- | --- | --- |
 | Eventyr (POC 2) | koncept/poc2/ | Fri leg på de svævende øer med værksted, rum og planeter |
-| Lær og leg (POC 3) | koncept/poc3/ | 26 korte lege med tal, farver, ord og bogstaver |
+| Lær og leg (POC 3) | koncept/poc3/ | 27 korte lege med tal, farver, ord og bogstaver |
 
 I begge spil sidder en knap øverst til højre, som skifter til det andet spil: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
 
 ## Læg spillet på nettet
 
-Spillet er statiske filer uden server og uden eksterne kald. Læg indholdet af repoet på webserveren, så index.html ligger i roden af domænet, fx robot.animyth.gg. Alle stier er relative. Der skal bruges index.html, forside/, koncept/poc2/index.html og koncept/poc3/index.html; resten er kildekode. Prøv det lokalt med npm start og http://127.0.0.1:8770/.
+Spillet er statiske filer uden server og uden eksterne kald. Læg indholdet af repoet på webserveren, så index.html ligger i roden af domænet, fx robot.animyth.gg. Alle stier er relative. Der skal bruges index.html, forside/, koncept/poc2/index.html og koncept/poc3/index.html; resten er kildekode.
 
 # Den første prototype: Vindmølleøerne (koncept/prototype)
 
@@ -66,7 +66,7 @@ Musik og lydeffekter er lavet med ElevenLabs og ligger i koncept/poc2/audio. De 
 
 Læringsspil for 3-årige med robotterne fra POC 2. Åbn koncept/poc3/index.html direkte; alt ligger i den ene fil.
 
-Der er 26 lege: 18 på to sider med ni i hver og otte ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
+Der er 27 lege: 18 på to sider med ni i hver og ni ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
 
 Side 1:
 
@@ -108,7 +108,7 @@ Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har
 
 Ved hvert nyt spørgsmål hopper robotten hen, hvor den ikke står foran svarene, og kæmpestørrelsen (gaven fra madlegen) virker kun mellem legene. Kameraet beregner selv afstanden i hver leg, så alle svar kan ses på alle skærmformater.
 
-De otte ekstra lege har gule knapper øverst og tænder ingen lampe:
+De ni ekstra lege har gule knapper øverst og tænder ingen lampe:
 
 - Popcorn (Æ): hvert tryk popper ét majskorn, og stemmen tæller med. Alle svartaster, mellemrum, Enter og pilene virker, så barnet bare kan hamre løs. Til sidst koger vognen over.
 - Rulle på hjul (Ø): Rulle køres kun med piletasterne. Kameraet står stille, han kan ikke falde ned, og andre taster kan ikke forstyrre. Mellemrum får ham til at prutte, og Esc går hjem. På skærm bruges de gule pile, eller man trykker, hvor han skal køre hen. Barnet samler og tæller popcorn til Sille og kører hen til bolden i den rigtige farve.
@@ -116,13 +116,14 @@ De otte ekstra lege har gule knapper øverst og tænder ingen lampe:
 - Robotværkstedet (U): barnet giver robotten tøj på med store billedknapper: hatte, briller og næser, noget om halsen, noget om maven, sko og maling. Der er 20 stykker tøj og syv farver, og alt kan blandes. Pil op og ned skifter slags, venstre og højre skifter tøj, mellemrum (terningen) giver et tilfældigt sæt, og Enter (fluebenet) slutter med fest. Samme knap igen tager tøjet af. Hver robot har sit eget tøj, som bliver på i alle lege og gemmes til næste gang. Kun i legen Tøj på låner spillet robotten uden tøj.
 - Robotdansen (I): en dansk dansesang på 100 sekunder. Robotten danser for, og barnet danser med: venstre er klap, op er hop, højre er drej, ned er vrik, og mellemrum er prut. Pilen lyser, når sangen synger trinet. Intet tryk er forkert, og sangen kører også færdig, hvis barnet bare kigger på.
 - Badekarret (Y): robotten hopper i bad. Barnet vasker 3, 4 eller 5 mudderpletter af og tæller med, finder anden i den rigtige farve, gætter, hvad der flyder, og hvad der synker, og trækker til sidst proppen op. Undervejs prutter robotten bobler i vandet.
+- Piraterne (4): robotterne får pirathat og klap for øjet og stiller sig op på deres eget skib. Barnet trykker på det rigtige, og vandkanonen rammer altid: tønden i den rigtige farve (på det sværeste trin et bogstav), alle blækspruttens arme, mens man tæller, båden med det rigtige tal, den rigtige figur og til sidst skattekisten, som går op efter 3, 4 eller 5 skud. Et forkert svar får bare en våd vandkugle, og man må gerne skyde i havet. Til sidst prutter kanonen.
 - Brandbilen Bruno (O): kør hen til husene og sluk ilden med vand.
 - Politibilen Pip (P): find ællinger og dyr, og kør dem hjem.
 - Toget Futte (Å): saml passagerer op, og kør til stationen i den rigtige farve. Toget bremser selv ved stationen.
 
 De tre biler styres kun med piletasterne, ligesom Rulle.
 
-Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet) og src/lege7.mjs (badekarret). Tøjet ligger i src/toej.mjs.
+Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet), src/lege7.mjs (badekarret) og src/lege8.mjs (piraterne). Tøjet ligger i src/toej.mjs.
 
 Fremskridt gemmes i browseren; den gule knap kommer frem, når alle 18 lege er klaret, og starter forfra, men gaverne beholdes.
 
