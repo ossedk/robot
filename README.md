@@ -1,0 +1,131 @@
+# BOLTBOUND
+
+To spil med de samme robotter. Åbn index.html i roden: den viser to store billeder, og barnet vælger selv.
+
+| Spil | Adresse | Hvad er det |
+| --- | --- | --- |
+| Eventyr (POC 2) | koncept/poc2/ | Fri leg på de svævende øer med værksted, rum og planeter |
+| Lær og leg (POC 3) | koncept/poc3/ | 26 korte lege med tal, farver, ord og bogstaver |
+
+I begge spil sidder en knap øverst til højre, som skifter til det andet spil: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
+
+## Læg spillet på nettet
+
+Spillet er statiske filer uden server og uden eksterne kald. Læg indholdet af repoet på webserveren, så index.html ligger i roden af domænet, fx robot.animyth.gg. Alle stier er relative. Der skal bruges index.html, forside/, koncept/poc2/index.html og koncept/poc3/index.html; resten er kildekode. Prøv det lokalt med npm start og http://127.0.0.1:8770/.
+
+# Den første prototype: Vindmølleøerne (koncept/prototype)
+
+Åbn koncept/prototype/index.html direkte i en WebGL2-browser, eller brug npm run dev og http://127.0.0.1:8767/. Det færdige spil ligger i mappen fra start.
+
+Vælg en robot og gå frem med W. Brug E tæt på broen og red den første ælling. Hop med mellemrum mens du løber hen mod næste ø. Find alle tre ællinger for at få guldkronen. Esc åbner værkstedet. På touch bruges joystick og knapperne til højre. Fremskridt gemmes lokalt pr. browser og adresse ved hver redning. En ny runde starter efter sejr.
+
+## Udvikling
+
+Kør npm ci og npm run build efter en frisk kloning. Kør npm run dev og derefter npm test i en anden terminal med Chrome installeret. Testen bruger kontrolleret billedtid, verificerer hele banen og gemmer billeder i output/. Den måler ikke billedhastighed.
+
+Som i Animyth ligger det statiske spil i koncept/prototype og Three.js r170 med MIT-licens i koncept/showcase/vendor. esbuild samler game.mjs og de matchende Three-udvidelser. Robot og bane er procedurelle 3D-modeller. Skyerne er en genereret baggrund. Spillet har ingen eksterne runtime-kald.
+
+Buildet laver koncept/release/boltbound-crazygames.zip med index.html i roden. Det er en lokal prototype uden platform-SDK, annoncer eller login. Afklar børneudgivelse og test på faktiske telefoner og i CrazyGames' preview før indsendelse.
+
+https://docs.crazygames.com/requirements/technical/
+
+# POC 2 (koncept/poc2)
+
+Ny prototype bygget forfra til små børn. Åbn koncept/poc2/index.html direkte; alt ligger i den ene fil.
+
+Tryk på en robot for at vælge den. Hold fingeren eller musen der, hvor den skal løbe hen. Den store knap gør noget sjovt, og de tre ansigter skifter form: frø, magnet og ørn. Tryk på robotter, ællinger, træer og møller for at lege med dem. Man kan ikke tabe, og der er ingen tekst at læse.
+
+Kamera: træk i det runde kamerahjul, træk med to fingre eller træk med højre musetast. Knib eller rul for at zoome. Et kort tryk på hjulet sætter kameraet på plads igen.
+
+Ørnen: hold op-knappen for at stige og ned-knappen for at dykke og lande. Slip begge, og den svæver stille.
+
+Værkstedet: tryk på skruenøglen, eller gå op på drejeskiven ved værkstedet. Robotten har fire pladser med fire dele til hver:
+
+| Plads | Dele |
+| --- | --- |
+| Hat | Propelhat (svæver ned), trompethat (alle danser, blomster springer ud), skattefinder (viser vej til skjulte skatte), månehat (gør dag til nat og tilbage igen) |
+| Ryg | Raketrygsæk (flyver op), balloner (stiger og daler langsomt), supermagnet (trækker tandhjul til sig), orkester (spiller for hvert skridt, og vennerne danser) |
+| Arm | Boksehandske (smadrer krystaller, slår til bolde og træer), vandkanon (får kæmpeblomster til at gro), malekanon (giver den grå ø farver), boblekanon (fanger bolde og rumvæsener; en boble er også en trampolin) |
+| Fødder | Fjederstøvler (høje hop), rulleskøjter (hurtig på racerbanen), skysko (går på skyerne), kæmpestøvler (robotten bliver dobbelt så stor, og jorden ryster) |
+
+Syv dele er åbne fra start. Resten vindes ved elleve opgaver på øerne; boblen over en ø viser, hvilken del der skal bruges. Tandhjul åbner nye farver. Fremskridt gemmes i browseren.
+
+Nye steder: natøen (fang ildfluer, når det er nat), klaverøen (spil på tangenterne med fødderne), dinoøen (tramp, til ægget klækker, og rid på dinoen) og raketten på den lille ø ved siden af start.
+
+Rummet: gå hen til raketten, så letter den, og derefter styrer barnet selv. Mellemrum giver turbo, X skyder stjerner på klipperne, og H flyver hjem. Slipper man styret, flyver raketten selv roligt mod næste sted. Flyv mod en klode for at lande. Månen har rumvæsener, og fire planeter sover, til man leger med dem: slikplaneten (giv monsteret slik), isplaneten (skub pingvinerne fri), hoppeplaneten (fang stjernerne) og diskoplaneten (væk danserne med ballade). Hver glad planet giver en ny farve. Undervejs er der en komet, to ormehuller, en kæmpe badeand og et stjernebillede, man kan tegne.
+
+Ballade: klovneknappen får robotten til at bøvse, prutte, nyse, strække sig, falde fra hinanden eller snurre sig svimmel. Frøen har også en lang tunge, og ørnen lægger æg. Vennerne griner eller gør det samme. En dansk fortællerstemme siger, hvad man kan prøve; lydknappen slår også den fra.
+
+Tastatur: WASD eller pile, mellemrum (handling/op), Z (løft), X (arm), H (trompet- og månehat), G (hop af dinoen), B (ballade), K (vis taster), M (lyd), C eller Shift (ned), Q/E og R/F (kamera), T (nulstil kamera), V (værksted) og 1-3 (form). Med mus og tastatur vises en stor musehånd, og hver knap har sin tast på sig. Tastaturknappen oppe til højre viser alle taster med billeder.
+
+Kilden ligger i koncept/poc2/src og index.src.html. Kør npm run poc2:build efter ændringer og npm run poc2:test for at spille banen igennem i Chrome. En enkelt del kan køres alene, fx node koncept/poc2/test.mjs lyd. Grafik og animation er procedurelle og laves i browseren.
+
+Musik og lydeffekter er lavet med ElevenLabs og ligger i koncept/poc2/audio. De bygges ind i index.html, så spillet virker uden net. audio/kilder.json viser, hvilken generering hver lyd kommer fra, og styrkeforholdene justeres i src/audio.mjs.
+
+# POC 3 (koncept/poc3)
+
+Læringsspil for 3-årige med robotterne fra POC 2. Åbn koncept/poc3/index.html direkte; alt ligger i den ene fil.
+
+Der er 26 lege: 18 på to sider med ni i hver og otte ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
+
+Side 1:
+
+| Leg | Barnet lærer |
+| --- | --- |
+| Balloner | Farver |
+| Ællinger | At tælle, op til 10 |
+| Dyr | Dyrenes navne og lyde |
+| Formmaskinen | Cirkel, trekant, firkant, stjerne og hjerte |
+| Æg og tårn | Stor, mellem og lille |
+| Malerpøle | At blande farver |
+| Lydplader | At lytte og huske en rækkefølge |
+| Tal og raket | Tallene 1 til 10 og nedtælling |
+| Kroppen | Kropsdele |
+
+Side 2, fjollelegene:
+
+| Leg | Barnet lærer | Det sjove |
+| --- | --- | --- |
+| Nu bestemmer du | Udsagnsord: hoppe, danse, sove, prutte, snurre, nyse | Robotten gør altid det, barnet vælger, også når det er forkert |
+| Prutbønner | At tælle til 5, både at se og at høre antal | Robotten spiser bønner og prutter lige så mange gange |
+| Tøj på | Tøj | Bukserne ryger først på hovedet og skoene på ørerne |
+| Mad til Kæmperobotten | Mad | Den tygger, spytter skoen ud og slutter med en kæmpebøvs |
+| Gemmeleg | I, bag, under | En prutsky afslører vennen |
+| Bogstaver | A, B, G, H, I, K, M, O, S og Æ | Klodsen åbner sig: K er kat, M er måne |
+| Flest og færrest | At sammenligne mængder | Robotten spiser hele bunken og får en rund mave |
+| Følelser | Glad, ked af det, vred, træt, bange | Den vrede slipper dampen ud, den kede får et kram |
+| Byg et ord | Første ord: KO, IS, ÆG, SOL, KAT, OST, HUS | Tingen dumper ned fra himlen |
+
+Robotten er med på spas i alle lege: efter nogle af de rigtige svar laver den et af 13 numre (src/spas.mjs), for eksempel prutraket, bukser på hovedet, balloontur, hikke, bananskræl eller numsedans. Numrene kommer aldrig, mens et spørgsmål venter på svar. Trykker man flere gange på robotten, griner den, bøvser den, prutter den og laver til sidst et helt nummer. Til fjolleøerne flyver man med prutkraft.
+
+Barnet trykker på svaret eller løber hen til det. Den store grønne knap (Enter) hopper til næste leg, og ikonerne øverst går direkte til en bestemt leg. Fortællerstemmen stiller spørgsmålet, og højttalerknappen (H) gentager det. Man skal ikke kunne læse.
+
+Rigtigt svar: stjerne, konfetti, ros fra fortælleren, og vennerne jubler. Forkert svar: tingen siger, hvad den er, og spørgsmålet kommer igen. Efter to forkerte svar, eller når barnet venter længe, vinker det rigtige svar. Man kan ikke tabe. Legene bliver sværere, når de spilles igen, i tre trin.
+
+Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har hvert svar sin egen tast vist på sig, i samme rækkefølge fra venstre mod højre som på skærmen; med få svar er der luft mellem tasterne. I legene med bogstaver er tasten bogstavet selv: tryk K for K. Mellem legene vælger rækken en af de ni lege på siden, - bladrer til den anden side, og på forsiden vælger X, V og N robot. Barnet kan også nøjes med pile (skift svar) og mellemrum (vælg). I tallegen virker taltasterne også.
+
+Øvrige taster: pile (gå mellem legene; WASD virker også midt i en leg), mellemrum (hop/op), Shift (ned), Enter (næste leg), H (hør igen), 1-3 (skift robot), G (ballade), J (klæd ud), Q/E og T (kamera), Esc (hjem), L (lyd). Tastaturknappen oppe til højre viser dem med billeder.
+
+Ved hvert nyt spørgsmål hopper robotten hen, hvor den ikke står foran svarene, og kæmpestørrelsen (gaven fra madlegen) virker kun mellem legene. Kameraet beregner selv afstanden i hver leg, så alle svar kan ses på alle skærmformater.
+
+De otte ekstra lege har gule knapper øverst og tænder ingen lampe:
+
+- Popcorn (Æ): hvert tryk popper ét majskorn, og stemmen tæller med. Alle svartaster, mellemrum, Enter og pilene virker, så barnet bare kan hamre løs. Til sidst koger vognen over.
+- Rulle på hjul (Ø): Rulle køres kun med piletasterne. Kameraet står stille, han kan ikke falde ned, og andre taster kan ikke forstyrre. Mellemrum får ham til at prutte, og Esc går hjem. På skærm bruges de gule pile, eller man trykker, hvor han skal køre hen. Barnet samler og tæller popcorn til Sille og kører hen til bolden i den rigtige farve.
+
+- Robotværkstedet (U): barnet giver robotten tøj på med store billedknapper: hatte, briller og næser, noget om halsen, noget om maven, sko og maling. Der er 20 stykker tøj og syv farver, og alt kan blandes. Pil op og ned skifter slags, venstre og højre skifter tøj, mellemrum (terningen) giver et tilfældigt sæt, og Enter (fluebenet) slutter med fest. Samme knap igen tager tøjet af. Hver robot har sit eget tøj, som bliver på i alle lege og gemmes til næste gang. Kun i legen Tøj på låner spillet robotten uden tøj.
+- Robotdansen (I): en dansk dansesang på 100 sekunder. Robotten danser for, og barnet danser med: venstre er klap, op er hop, højre er drej, ned er vrik, og mellemrum er prut. Pilen lyser, når sangen synger trinet. Intet tryk er forkert, og sangen kører også færdig, hvis barnet bare kigger på.
+- Badekarret (Y): robotten hopper i bad. Barnet vasker 3, 4 eller 5 mudderpletter af og tæller med, finder anden i den rigtige farve, gætter, hvad der flyder, og hvad der synker, og trækker til sidst proppen op. Undervejs prutter robotten bobler i vandet.
+- Brandbilen Bruno (O): kør hen til husene og sluk ilden med vand.
+- Politibilen Pip (P): find ællinger og dyr, og kør dem hjem.
+- Toget Futte (Å): saml passagerer op, og kør til stationen i den rigtige farve. Toget bremser selv ved stationen.
+
+De tre biler styres kun med piletasterne, ligesom Rulle.
+
+Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet) og src/lege7.mjs (badekarret). Tøjet ligger i src/toej.mjs.
+
+Fremskridt gemmes i browseren; den gule knap kommer frem, når alle 18 lege er klaret, og starter forfra, men gaverne beholdes.
+
+Kilden ligger i koncept/poc3/src og index.src.html og bruger robotter, grafik og grundlyde fra koncept/poc2, så den mappe skal blive liggende for at kunne bygge. Kør npm run poc3:build efter ændringer og npm run poc3:test for at spille alle lege igennem i Chrome. En enkelt del kan køres alene, fx node koncept/poc3/test.mjs leg-count. SPOR=2 foran kommandoen kører to dele ad gangen i stedet for fire, hvis maskinen er presset.
+
+Tale og nye lyde er lavet med ElevenLabs med samme danske stemme som i POC 2. Musikken er den samme som i POC 2, bortset fra Robotdansen, som er en ny sang med egen tekst. audio/kilder.json viser, hvor hver lyd kommer fra.

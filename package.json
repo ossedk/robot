@@ -1,0 +1,22 @@
+{
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "three": "^0.170.0"
+  },
+  "name": "boltbound",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "dev": "python3 -m http.server 8767 --bind 127.0.0.1 --directory koncept/prototype",
+    "test": "node smoke.mjs",
+    "start": "python3 -m http.server 8770 --bind 127.0.0.1",
+    "poc2:build": "node koncept/poc2/build.mjs",
+    "poc2:dev": "python3 -m http.server 8768 --bind 127.0.0.1 --directory koncept/poc2",
+    "poc2:test": "node koncept/poc2/test.mjs",
+    "poc3:build": "node koncept/poc3/build.mjs",
+    "poc3:dev": "python3 -m http.server 8769 --bind 127.0.0.1 --directory koncept/poc3",
+    "poc3:test": "node koncept/poc3/test.mjs"
+  }
+}

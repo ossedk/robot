@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BOLTBOUND</title><meta name="description" content="To spil med de samme robotter: et eventyr på de svævende øer og et læringsspil for de mindste."><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%}body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,4vmin,40px);padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:linear-gradient(#4db8ff,#a9e2ff 62%,#8fd45a 62.2%,#5fb51c);background-attachment:fixed;font-family:'Arial Rounded MT Bold',Nunito,Verdana,sans-serif;color:#12325b}
+h1{margin:0;width:min(78vw,620px)}h1 svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 6px 0 #12325b)}
+main{display:flex;gap:clamp(18px,4vmin,44px);justify-content:center;width:100%}
+a{position:relative;flex:0 1 min(560px,74vh);border:8px solid #fff;border-radius:36px;overflow:hidden;background:#fff;color:inherit;text-decoration:none;box-shadow:0 9px 0 #12325b,0 22px 34px #0b2a5566;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+a:hover,a:focus-visible{transform:scale(1.035) rotate(-.6deg)}a:focus-visible{outline:8px solid #ffc21a;outline-offset:2px}a:active{transform:scale(.97)}
+img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+b{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;font-size:clamp(20px,3.6vmin,34px);line-height:1.1}#eventyr b{background:#ffc21a}#laer b{background:#8be36f}
+kbd{display:none;min-width:1.7em;height:1.7em;align-items:center;justify-content:center;border-radius:10px;background:#fff;border:3px solid #12325b;box-shadow:0 4px 0 #12325b;font:inherit;font-size:.75em}@media(hover:hover) and (pointer:fine){kbd{display:flex}}
+@media(max-aspect-ratio:1/1){main{flex-direction:column;align-items:center}a{flex:none;width:min(88vw,56vh)}}@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style></head><body>
+<h1 aria-label="Boltbound"><svg viewBox="0 0 680 118"><g font-weight="900" font-size="104" text-anchor="middle" stroke-linejoin="round"><text x="340" y="96" textLength="650" lengthAdjust="spacingAndGlyphs" stroke="#12325b" stroke-width="26">BOLTBOUND</text><text x="340" y="96" textLength="650" lengthAdjust="spacingAndGlyphs" stroke="#fff" stroke-width="12">BOLTBOUND</text><text x="340" y="96" textLength="650" lengthAdjust="spacingAndGlyphs"><tspan fill="#ffb300">BOLT</tspan><tspan fill="#2f86e6">BOUND</tspan></text></g></svg></h1>
+<main><a id="eventyr" href="koncept/poc2/index.html"><img src="forside/eventyr.jpg" alt="Robotten på de svævende øer"><b><kbd>1</kbd>Eventyr</b></a>
+<a id="laer" href="koncept/poc3/index.html"><img src="forside/laer.jpg" alt="Robotten i badekarret"><b><kbd>2</kbd>Lær og leg</b></a></main>
+<script>
+// Taster til dem, der ikke bruger mus: 1 og 2 vælger, og pilene flytter
+addEventListener("keydown",e=>{const l=[document.querySelector("#eventyr"),document.querySelector("#laer")];if(e.key==="1")l[0].click();if(e.key==="2")l[1].click();if(/^Arrow(Left|Up)$/.test(e.key)){e.preventDefault();l[0].focus()}if(/^Arrow(Right|Down)$/.test(e.key)){e.preventDefault();l[1].focus()}if(e.key===" "&&l.includes(document.activeElement)){e.preventDefault();document.activeElement.click()}});
+</script></body></html>

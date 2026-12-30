@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  font:
+    900 clamp(14px, 2.4vh, 24px) "Trebuchet MS",
+    Arial,
+    sans-serif;
+  color: #092d52;
+  background: #68ccfd;
+}
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: center/cover url(assets/sky.png);
+}
+[hidden] {
+  display: none !important;
+}
+main,
+aside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+main {
+  width: 50%;
+  pointer-events: none;
+}
+section {
+  pointer-events: auto;
+  background: linear-gradient(#fff, #daf5ff);
+  border: 4px solid white;
+  box-shadow:
+    0 6px #136394,
+    0 13px 22px #09385355;
+  border-radius: 1.55em;
+  padding: 1em 1.4em;
+  width: min(18em, 43vw);
+  text-align: center;
+}
+h1 {
+  font:
+    1000 italic min(7vw, 12vh)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.08em;
+  color: #ffcc28;
+  -webkit-text-stroke: 0.09em #083363;
+  paint-order: stroke;
+  text-shadow:
+    0 0.085em #083363,
+    0 0.12em #17a6cf;
+  transform: rotate(-5deg);
+  margin: 0 0 0.45em;
+}
+span {
+  color: white;
+}
+h2 {
+  font-size: 1.3em;
+  margin: 0 0 0.55em;
+}
+button {
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  background: linear-gradient(#30cbff, #0077dc);
+  border: 2px solid white;
+  border-radius: 2em;
+  box-shadow:
+    0 4px #124577,
+    0 7px 8px #12457733;
+  min-width: 2em;
+  height: 2em;
+  padding: 0 0.42em;
+  text-shadow: 0 2px #09417366;
+}
+button:active {
+  transform: translateY(3px);
+}
+button:hover {
+  filter: brightness(1.09);
+}
+.row,
+#paint,
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45em;
+}
+.row {
+  margin-top: 0.7em;
+}
+.row button {
+  font-size: 1.12em;
+}
+#paint button {
+  height: 2.1em;
+  width: 2.1em;
+  min-width: 0;
+}
+#paint .selected {
+  outline: 3px solid #07365f;
+}
+#go,
+#again {
+  margin-top: 1em;
+  width: 100%;
+  font-size: 1.16em;
+  height: 2.4em;
+  background: linear-gradient(#ffeb58, #ff9900);
+  color: #542803;
+  text-shadow: 0 1px #fff8;
+  box-shadow:
+    0 5px #c95804,
+    0 8px 8px #12457733;
+}
+header,
+#sound,
+#hint,
+footer,
+#pad,
+#jump,
+#mag {
+  position: absolute;
+}
+header,
+#sound {
+  top: 1em;
+}
+header {
+  left: 1em;
+}
+#sound {
+  right: 1em;
+}
+#hint,
+footer,
+#count {
+  background: #072e53de;
+  color: white;
+  border: 2px solid #fffc;
+  border-radius: 3em;
+  padding: 0.5em 1em;
+  text-align: center;
+}
+#hint,
+footer {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+}
+#hint {
+  top: 4em;
+}
+footer {
+  bottom: 1.5em;
+  font-size: 0.8em;
+}
+#pad,
+#jump,
+#mag {
+  display: none;
+  bottom: 22px;
+  font-size: 30px;
+}
+#pad {
+  left: 20px;
+  border: 3px solid white;
+  background: #14558688;
+  border-radius: 50%;
+  width: 112px;
+  height: 112px;
+}
+i {
+  background: white;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+}
+#jump {
+  right: 24px;
+  width: 78px;
+  height: 78px;
+}
+#mag {
+  right: 108px;
+  bottom: 68px;
+}
+aside {
+  background: #00335555;
+}
+aside section {
+  width: min(90%, 21em);
+}
+@media (pointer: coarse), (max-width: 720px) {
+  footer {
+    display: none;
+  }
+  #pad,
+  #jump,
+  #mag {
+    display: grid;
+    place-items: center;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  main {
+    width: 100%;
+    align-content: end;
+    padding-bottom: 4vh;
+  }
+  h1 {
+    position: absolute;
+    top: 6vh;
+    font-size: 11vw;
+  }
+  section {
+    width: min(90vw, 20em);
+    font-size: min(2vh, 17px);
+  }
+  #hint {
+    font-size: 14px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  main {
+    font-size: 3.3vh;
+  }
+  h1 {
+    font-size: 10vh;
+  }
+  #hint {
+    top: 1em;
+    max-width: 43%;
+    left: 58%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  #hint {
+    top: 6em;
+  }
+}

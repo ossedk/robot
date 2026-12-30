@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="da">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <link rel="icon" href="data:," /><title>BOLTBOUND • Vindmølleøerne</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <canvas></canvas>
+    <main id="shop">
+      <h1>BOLT<span>BOUND</span></h1>
+      <section>
+        <h2>Byg din robot</h2>
+        <div id="paint"></div>
+        <div class="row">
+          <button id="prev" aria-label="Forrige hjelm">‹</button><b id="hat"></b
+          ><button id="next" aria-label="Næste hjelm">›</button>
+        </div>
+        <div class="row">
+          <button id="back" aria-label="Forrige øjne">‹</button><b id="eyes"></b
+          ><button id="forth" aria-label="Næste øjne">›</button>
+        </div>
+        <button id="go">Start eventyr ▶</button>
+      </section>
+    </main>
+    <div id="hud" hidden>
+      <header>
+        <button id="home" aria-label="Åbn værksted">⚒</button><b id="count"></b>
+      </header>
+      <div id="hint"></div>
+      <footer>WASD / Pile · Hop med mellemrum · E magnet</footer>
+      <div id="pad"><i></i></div>
+      <button id="jump" aria-label="Hop">↑</button
+      ><button id="mag" aria-label="Magnet">🧲</button>
+    </div>
+    <button id="sound" aria-label="Lyd">♫</button>
+    <aside hidden>
+      <section>
+        <h2>Øerne er reddet!</h2>
+        <p id="result"></p>
+        <button id="again">Nyt eventyr ↻</button>
+      </section>
+    </aside>
+    <script src="game.bundle.js"></script>
+  </body>
+</html>
