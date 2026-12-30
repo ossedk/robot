@@ -5,7 +5,7 @@ To spil med de samme robotter. Åbn index.html i roden: den viser to store bille
 | Spil | Adresse | Hvad er det |
 | --- | --- | --- |
 | Eventyr (POC 2) | koncept/poc2/ | Fri leg på de svævende øer med værksted, rum og planeter |
-| Lær og leg (POC 3) | koncept/poc3/ | 27 korte lege med tal, farver, ord og bogstaver |
+| Lær og leg (POC 3) | koncept/poc3/ | 30 korte lege med tal, farver, ord og bogstaver |
 
 I begge spil sidder en knap øverst til højre, som skifter til det andet spil: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
 
@@ -66,7 +66,7 @@ Musik og lydeffekter er lavet med ElevenLabs og ligger i koncept/poc2/audio. De 
 
 Læringsspil for 3-årige med robotterne fra POC 2. Åbn koncept/poc3/index.html direkte; alt ligger i den ene fil.
 
-Der er 27 lege: 18 på to sider med ni i hver og ni ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
+Der er 30 lege: 18 på to sider med ni i hver og tolv ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
 
 Side 1:
 
@@ -108,7 +108,7 @@ Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har
 
 Ved hvert nyt spørgsmål hopper robotten hen, hvor den ikke står foran svarene, og kæmpestørrelsen (gaven fra madlegen) virker kun mellem legene. Kameraet beregner selv afstanden i hver leg, så alle svar kan ses på alle skærmformater.
 
-De ni ekstra lege har gule knapper øverst og tænder ingen lampe:
+De tolv ekstra lege har gule knapper øverst og tænder ingen lampe:
 
 - Popcorn (Æ): hvert tryk popper ét majskorn, og stemmen tæller med. Alle svartaster, mellemrum, Enter og pilene virker, så barnet bare kan hamre løs. Til sidst koger vognen over.
 - Rulle på hjul (Ø): Rulle køres kun med piletasterne. Kameraet står stille, han kan ikke falde ned, og andre taster kan ikke forstyrre. Mellemrum får ham til at prutte, og Esc går hjem. På skærm bruges de gule pile, eller man trykker, hvor han skal køre hen. Barnet samler og tæller popcorn til Sille og kører hen til bolden i den rigtige farve.
@@ -117,13 +117,29 @@ De ni ekstra lege har gule knapper øverst og tænder ingen lampe:
 - Robotdansen (I): en dansk dansesang på 100 sekunder. Robotten danser for, og barnet danser med: venstre er klap, op er hop, højre er drej, ned er vrik, og mellemrum er prut. Pilen lyser, når sangen synger trinet. Intet tryk er forkert, og sangen kører også færdig, hvis barnet bare kigger på.
 - Badekarret (Y): robotten hopper i bad. Barnet vasker 3, 4 eller 5 mudderpletter af og tæller med, finder anden i den rigtige farve, gætter, hvad der flyder, og hvad der synker, og trækker til sidst proppen op. Undervejs prutter robotten bobler i vandet.
 - Piraterne (4): robotterne får pirathat og klap for øjet og stiller sig op på deres eget skib. Barnet trykker på det rigtige, og vandkanonen rammer altid: tønden i den rigtige farve (på det sværeste trin et bogstav), alle blækspruttens arme, mens man tæller, båden med det rigtige tal, den rigtige figur og til sidst skattekisten, som går op efter 3, 4 eller 5 skud. Et forkert svar får bare en våd vandkugle, og man må gerne skyde i havet. Til sidst prutter kanonen.
+- Dinosaurerne og gravemaskinen (5): robotten kører gravemaskine og graver 3, 4 eller 5 knogler op, mens stemmen tæller. I et par af bunkerne ligger der en sur sko og en regnorm i stedet. Barnet finder så knoglen, der passer i hullet, vælger den lange eller korte hale og trykker på æg, unge og stor dinosaur i den rigtige rækkefølge. Tre tryk vækker skelettet, og dinosaurens første prut vælter næsten gravemaskinen.
+- Godnat, robot (6): barnet hjælper robotten gennem aftenen: potte, tandbørste, nathue, bamse og lampe. Undervejs lærer det ordene og rækkefølgen, og til sidst ligger robotten i sengen og snorker.
+- Pizzabageren (7): barnet finder det fyld, stemmen siger, lægger det næste i mønsteret, husker to slags fyld, tæller tomater og sætter pizzaen i ovnen. Til sidst lander pizzaen på hovedet af robotten.
 - Brandbilen Bruno (O): kør hen til husene og sluk ilden med vand.
 - Politibilen Pip (P): find ællinger og dyr, og kør dem hjem.
 - Toget Futte (Å): saml passagerer op, og kør til stationen i den rigtige farve. Toget bremser selv ved stationen.
 
 De tre biler styres kun med piletasterne, ligesom Rulle.
 
-Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet), src/lege7.mjs (badekarret) og src/lege8.mjs (piraterne). Tøjet ligger i src/toej.mjs.
+## Farvel, robot
+
+Farvel er ikke en leg, men en rolig måde at stoppe på. Knappen med den søvnige robot sidder i højre side, når man ikke er midt i en leg.
+
+1. Robotten er træt og beder barnet vinke. Hvert tryk hvor som helst på skærmen, og hver tast, er et vink.
+2. Efter tre vink hopper robotten i seng, siger tak for i dag og falder i søvn. Musikken toner ud, og skærmen bliver mørk. Vinker ingen, minder robotten om det to gange og går så selv i seng.
+3. Mens robotten sover, er der ingen lege at trykke på. Tryk på skærmen giver kun et lille "shh". Det gælder også, hvis siden lukkes og åbnes igen.
+4. En voksen vækker robotten ved at holde solen nederst til højre nede i 3 sekunder. Ellers er den udsovet efter 2 timer og siger godmorgen, næste gang spillet åbnes, eller nogen trykker på skærmen.
+
+Esc eller den grønne hjemknap fortryder, så længe robotten ikke er på vej i seng. Spillet kan ikke lukke browseren eller slukke skærmen, så det sidste gør en voksen. Tiden (HVIL) og antallet af vink (VINK) står øverst i src/farvel.mjs.
+
+## Figurer og filer
+
+Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet), src/lege7.mjs (badekarret), src/lege8.mjs (piraterne) og src/lege9.mjs (dinosaurerne, godnat og pizzaen). Tøjet ligger i src/toej.mjs.
 
 Fremskridt gemmes i browseren; den gule knap kommer frem, når alle 18 lege er klaret, og starter forfra, men gaverne beholdes.
 

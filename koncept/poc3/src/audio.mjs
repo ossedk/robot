@@ -43,6 +43,8 @@ export class Sound {
     if (t < this.vEnd - 0.05) { if (!now) { this.vq = { n, gap, t }; return; } const o = this.vs; if (o) { o.g.gain.setTargetAtTime(0, t, 0.03); o.s.stop(t + 0.15); } }
     const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.connect(g).connect(this.vox); s.start(t + 0.06, L[0] + (this.off3 ?? this.off), L[1]); this.vs = { s, g }; this.vEnd = t + L[1] + 0.2; this.said[n] = t; this.played["vox"] = (this.played["vox"] || 0) + 1; this.vq = null; this.duck(0.42, L[1]);
   }
+  // Musikken og fuglene toner ud, når robotten sover, og ind igen, når den vågner
+  rest(v, s = 2) { if (!this.c) return; const t = this.c.currentTime; for (const [g, k] of [[this.themeG, 1], [this.air, 0.22]]) { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v ? 0 : k, t, s); } }
   hush() { const o = this.vs; this.vq = null; if (o && this.c) { const t = this.c.currentTime; if (t < this.vEnd) { o.g.gain.setTargetAtTime(0, t, 0.03); o.s.stop(t + 0.15); this.vEnd = t; } } }
   right(k = 0) { this.play("right", 0.75, { p: 2 ** (Math.min(k, 7) / 12), j: 0 }); }
   tick() { if (this.vq && this.c && this.c.currentTime > this.vEnd) { const q = this.vq; this.vq = null; if (this.c.currentTime - q.t < 5) this.say(q.n, q); } }
