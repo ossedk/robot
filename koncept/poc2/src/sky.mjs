@@ -14,13 +14,14 @@ float s=starL(d,46.,.93,t)*1.6+starL(d,95.,.95,t)*.9+starL(d,24.,.965,t)*3.;c+=v
 vec3 m=normalize(vec3(.12+mod(floor(t/7.),5.)*.3-.6,.45,-.8));float ft=fract(t/7.)*7.;vec3 a=normalize(m+vec3(.5,-.22,0.)*ft*.7);vec3 e=d-a;float al=dot(e,normalize(vec3(.5,-.22,0.))),ac=length(e-al*normalize(vec3(.5,-.22,0.)));c+=vec3(1.4,1.5,1.8)*step(ft,1.3)*smoothstep(.006,.0,ac)*smoothstep(-.28,0.,al)*step(al,.003)*smoothstep(1.3,.7,ft);
 return c;}`;
 export function makeSky(scene, renderer) {
+  const klar = { value: 0 }; // 1 = fyrværkerihimmel: de høje skyer er væk, og natten er mørkere
   const dome = new T.Mesh(
     new T.SphereGeometry(400, 48, 32),
     new T.ShaderMaterial({
-      side: T.BackSide, depthWrite: false, uniforms: { sun: U.sun, low: { value: 0 }, t: U.time, ni: U.night, sp: U.space },
+      side: T.BackSide, depthWrite: false, uniforms: { sun: U.sun, low: { value: 0 }, t: U.time, ni: U.night, sp: U.space, klar },
       vertexShader: "varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-      fragmentShader: `varying vec3 d;uniform vec3 sun;uniform float low,t,ni,sp;${NOISE}${SKY}${NIGHT}void main(){vec3 n=normalize(d);vec3 c=skyCol(n,sun);
-c=mix(c,mix(vec3(.8,.92,1.),vec3(.3,.5,.22),low),smoothstep(0.,-.35,n.y));if(ni>.002){vec3 k=nightCol(n,t,sp);k=mix(k,vec3(.12,.16,.42),smoothstep(0.,-.35,n.y)*(1.-sp));c=mix(c,k,ni);}gl_FragColor=vec4(c,1.);}`,
+      fragmentShader: `varying vec3 d;uniform vec3 sun;uniform float low,t,ni,sp,klar;${NOISE}${SKY}${NIGHT}void main(){vec3 n=normalize(d);vec3 c=skyCol(n,sun);
+c=mix(c,mix(vec3(.8,.92,1.),vec3(.3,.5,.22),low),smoothstep(0.,-.35,n.y));if(ni>.002){vec3 k=nightCol(n,t,sp);k=mix(k,vec3(.12,.16,.42),smoothstep(0.,-.35,n.y)*(1.-sp));k*=mix(vec3(1.),vec3(.4,.32,.36)+.5*smoothstep(.5,1.2,k.b),klar);c=mix(c,k,ni);}gl_FragColor=vec4(c,1.);}`,
     }),
   );
   dome.frustumCulled = false; dome.renderOrder = -10;
@@ -69,23 +70,23 @@ gl_FragColor=vec4(a>0.?lit/a:0.,0.,0.,a);}`,
   const A = new T.InstancedBufferAttribute(new Float32Array(list.length * 4), 4), B = new T.InstancedBufferAttribute(new Float32Array(list.length * 2), 2);
   geo.setAttribute("a", A); geo.setAttribute("b", B); geo.instanceCount = list.length;
   const puffs = new T.Mesh(geo, new T.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { map: { value: rt.texture }, sun: U.sun, ni: U.night },
-    vertexShader: `attribute vec4 a;attribute vec2 b;varying vec2 u;varying float f,h;void main(){vec4 m=viewMatrix*vec4(a.xyz,1.);f=length(m.xyz);
+    transparent: true, depthWrite: false, uniforms: { map: { value: rt.texture }, sun: U.sun, ni: U.night, klar },
+    vertexShader: `attribute vec4 a;attribute vec2 b;uniform float klar;varying vec2 u;varying float f,h,kl;void main(){kl=1.-klar*smoothstep(-9.,-1.,a.y+a.w*.42);vec4 m=viewMatrix*vec4(a.xyz,1.);f=length(m.xyz);
 h=position.y;vec2 q=position.xy;m.xy+=q*vec2(b.y,1.)*a.w;gl_Position=projectionMatrix*m;float i=b.x;u=(q+.5)*.496+.002+vec2(mod(i,2.),floor(i/2.))*.5;}`,
-    fragmentShader: `uniform sampler2D map;uniform float ni;varying vec2 u;varying float f,h;void main(){vec4 t=texture2D(map,u);float a=smoothstep(.02,.9,t.a);if(a<.004)discard;
+    fragmentShader: `uniform sampler2D map;uniform float ni;varying vec2 u;varying float f,h,kl;void main(){vec4 t=texture2D(map,u);float a=smoothstep(.02,.9,t.a)*kl;if(a<.004)discard;
 float l=smoothstep(.08,.85,t.r);vec3 c=mix(vec3(.45,.69,1.),vec3(1.16,1.12,1.04),l);
 c=mix(c,vec3(.72,.92,1.06),clamp(1.-exp(-f*f*.000022),0.,.72));c=mix(c,mix(vec3(.10,.13,.36),vec3(.42,.47,.86),l*l),ni);gl_FragColor=vec4(c,a*smoothstep(4.,16.,f));}`,
   }));
   puffs.frustumCulled = false; puffs.renderOrder = 5; scene.add(puffs);
   const sea = new T.Mesh(new T.CircleGeometry(390, 48), new T.ShaderMaterial({
-    uniforms: { t: U.time, ni: U.night }, vertexShader: "varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}",
-    fragmentShader: `varying vec3 w;uniform float t,ni;${NOISE}void main(){float d=length(w-cameraPosition);float n=fbm3(vec3(w.xz*.045+t*.02,t*.02)),m=fbm3(vec3(w.xz*.045+vec2(.35)+t*.02,t*.02));
-vec3 c=mix(vec3(.5,.74,1.),vec3(1.08,1.07,1.04),clamp(.55+(n-m)*3.+(n-.5),0.,1.));c=mix(c,vec3(.72,.92,1.06),1.-exp(-d*d*.00003));c=mix(c,c*vec3(.16,.19,.44)+vec3(0.,0.,.04),ni);gl_FragColor=vec4(c,1.);}`,
+    uniforms: { t: U.time, ni: U.night, klar }, vertexShader: "varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}",
+    fragmentShader: `varying vec3 w;uniform float t,ni,klar;${NOISE}void main(){float d=length(w-cameraPosition);float n=fbm3(vec3(w.xz*.045+t*.02,t*.02)),m=fbm3(vec3(w.xz*.045+vec2(.35)+t*.02,t*.02));
+vec3 c=mix(vec3(.5,.74,1.),vec3(1.08,1.07,1.04),clamp(.55+(n-m)*3.+(n-.5),0.,1.));c=mix(c,vec3(.72,.92,1.06),1.-exp(-d*d*.00003));c=mix(c,c*vec3(.16,.19,.44)+vec3(0.,0.,.04),ni);c*=mix(1.,.38,klar);gl_FragColor=vec4(c,1.);}`,
   }));
   sea.rotation.x = -PI / 2; sea.position.y = -31; scene.add(sea);
   let next = 0;
   return {
-    tex: rt.texture,
+    tex: rt.texture, klar,
     update(t, dt, cam) {
       dome.position.copy(cam.position);
       for (const p of list) { p.x += p.v * dt; if (p.x > 230) p.x = -230; }

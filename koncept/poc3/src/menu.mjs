@@ -7,9 +7,9 @@ export const GRUPPER = [
   ["Bogstaver", "abc", ["abc", "spell", "navnrak", "navnbil", "navnfly", "animal", "body", "act"]],
   ["Fjollerier", "bean", ["bean", "dress", "feed", "hide", "feel", "vaerk", "dans", "music"]],
   ["Kør selv", "brand", ["brand", "politi", "tog", "rulle"]],
-  ["Rolleleg", "pirat", ["pirat", "dino", "pizza", "bad", "pop", "nat"]],
+  ["Rolleleg", "pirat", ["pirat", "dino", "pizza", "bad", "pop", "nat", "nyt"]],
 ];
-const KORT = { count: "Tælle", color: "Farver", shape: "Former", size: "Stor og lille", animal: "Dyr", music: "Musik", mix: "Bland farver", number: "Tal", body: "Kroppen", act: "Du bestemmer", bean: "Prutbønner", dress: "Tøj på", feed: "Giv mad", hide: "Gemmeleg", abc: "ABC", most: "Flest", feel: "Følelser", spell: "Byg et ord", pop: "Popcorn", rulle: "Rulle", brand: "Brandbil", politi: "Politibil", tog: "Tog", dans: "Dans", vaerk: "Klæd ud", bad: "Badekar", pirat: "Pirater", dino: "Dinosaur", nat: "Godnat", pizza: "Pizza", navnrak: "Navneraket", navnbil: "Navnebil", navnfly: "Navnefly" };
+const KORT = { count: "Tælle", color: "Farver", shape: "Former", size: "Stor og lille", animal: "Dyr", music: "Musik", mix: "Bland farver", number: "Tal", body: "Kroppen", act: "Du bestemmer", bean: "Prutbønner", dress: "Tøj på", feed: "Giv mad", hide: "Gemmeleg", abc: "ABC", most: "Flest", feel: "Følelser", spell: "Byg et ord", pop: "Popcorn", rulle: "Rulle", brand: "Brandbil", politi: "Politibil", tog: "Tog", dans: "Dans", vaerk: "Klæd ud", bad: "Badekar", pirat: "Pirater", dino: "Dinosaur", nat: "Godnat", pizza: "Pizza", navnrak: "Navneraket", navnbil: "Navnebil", navnfly: "Navnefly", nyt: "Nytår" };
 export const gruppe = (id) => GRUPPER.findIndex((g) => g[2].includes(id));
 const kbd = (k, t) => `<kbd data-k="${k}">${t}</kbd>`;
 export function makeMenu(H) {

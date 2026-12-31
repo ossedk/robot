@@ -5,7 +5,7 @@ To spil med de samme robotter. Åbn index.html i roden: den viser to store bille
 | Spil | Adresse | Hvad er det |
 | --- | --- | --- |
 | Eventyr (POC 2) | koncept/poc2/ | Fri leg på de svævende øer med værksted, rum og planeter |
-| Lær og leg (POC 3) | koncept/poc3/ | 33 korte lege med tal, farver, ord, bogstaver og barnets eget navn |
+| Lær og leg (POC 3) | koncept/poc3/ | 34 korte lege med tal, farver, ord, bogstaver og barnets eget navn |
 
 I begge spil er der en knap, som skifter til det andet spil. I læringsspillet sidder den på forsiden og i vinduet Alle lege: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
 
@@ -73,7 +73,7 @@ På øen er der kun fire store knapper og lyden: Alle lege øverst til venstre, 
 
 I vinduet vælger 1 til 5 gruppen, bogstavet på kortet vælger legen, og pile og mellemrum eller Enter virker også. Esc lukker. Grupperne står øverst i src/menu.mjs.
 
-Der er 33 lege: 18 med lamper, delt i to hold med ni i hver, og femten ekstra. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Lamperne på øen skifter selv til det hold, den valgte leg hører til.
+Der er 34 lege: 18 med lamper, delt i to hold med ni i hver, og seksten ekstra. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Lamperne på øen skifter selv til det hold, den valgte leg hører til.
 
 Hold 1:
 
@@ -115,7 +115,7 @@ Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har
 
 Ved hvert nyt spørgsmål hopper robotten hen, hvor den ikke står foran svarene, og kæmpestørrelsen (gaven fra madlegen) virker kun mellem legene. Kameraet beregner selv afstanden i hver leg, så alle svar kan ses på alle skærmformater.
 
-De femten ekstra lege tænder ingen lampe. Tasten i parentes starter legen direkte, når vinduet er lukket:
+De seksten ekstra lege tænder ingen lampe. Tasten i parentes starter legen direkte, når vinduet er lukket:
 
 - Popcorn (Æ): hvert tryk popper ét majskorn, og stemmen tæller med. Alle svartaster, mellemrum, Enter og pilene virker, så barnet bare kan hamre løs. Til sidst koger vognen over.
 - Rulle på hjul (Ø): Rulle køres kun med piletasterne. Kameraet står stille, han kan ikke falde ned, og andre taster kan ikke forstyrre. Mellemrum får ham til at prutte, og Esc går hjem. På skærm bruges de gule pile, eller man trykker, hvor han skal køre hen. Barnet samler og tæller popcorn til Sille og kører hen til bolden i den rigtige farve.
@@ -130,6 +130,7 @@ De femten ekstra lege tænder ingen lampe. Tasten i parentes starter legen direk
 - Navneraketten (8): barnet finder bogstaverne i sit navn ét ad gangen. Så hopper de ombord, der tælles ned, raketten letter, og navnet lyser på nattehimlen.
 - Navneracerbilen (9): robotten kører racerbil, og bogstaverne venter i tre baner. Venstre og højre skifter bane, og pil op eller mellemrum kører. Til sidst får barnet en pokal med sit navn.
 - Navneflyveren (0): barnet finder den flyvemaskine, der trækker dets eget navn. Så blæser et, to eller tre bogstaver væk og skal findes igen, og til sidst skriver flyvemaskinen navnet på himlen med røg.
+- Nytårsaften (tasten lige til højre for 0): først findes brillerne, så øjnene er passet på. Så sendes raketter op efter farve, antal og form, og fyrværkeriet på himlen får samme farve eller form. Barnet tæller ned til midnat, klokken slår, og stemmen siger godt nytår. En af raketterne slår en prut. Til sidst er der fri leg i 20 sekunder, hvor hvert tryk på skærmen eller en tast sender en raket op. Stemmen minder om, at rigtigt fyrværkeri kun er for de voksne.
 - Brandbilen Bruno (O): kør hen til husene og sluk ilden med vand.
 - Politibilen Pip (P): find ællinger og dyr, og kør dem hjem.
 - Toget Futte (Å): saml passagerer op, og kør til stationen i den rigtige farve. Toget bremser selv ved stationen.
