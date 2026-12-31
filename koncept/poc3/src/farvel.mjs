@@ -14,7 +14,7 @@ export function makeFarvel(K, H) {
   }
   // Hvert tryk er et vink. Efter det tredje går robotten i seng
   function wave() {
-    if (lock) return; n++; lock = 1; idle = nag = 0; const h = K.hero(), p = h.headPos(); H.hush(); all((r) => { r.act = null; r.play("wave", 1.8); r.setMood("happy", 1.8); }); for (const k in H.friends) H.friends[k].next = 99; h.sp.sq.v = 3; K.snd.right(n - 1); K.fx.hearts(p, 6); K.fx.stars(p, 10); const last = n >= VINK; K.say(["farvel2", last ? null : 0.2, last ? null : "farvel3"]); later(LEN("farvel2") + 0.5, () => (last ? bed() : (lock = 0)));
+    if (lock) return; n++; lock = 1; idle = nag = 0; const h = K.hero(), p = h.headPos(); H.hush(); all((r) => { r.act = null; r.play("wave", 1.8); r.setMood("happy", 1.8); }); for (const k in H.friends) H.friends[k].next = 99; h.sp.sq.v = 3; K.snd.right(n - 1); K.fx.hearts(p, 6); K.fx.stars(p, 10); const last = n >= VINK; K.say(["farvel2", last ? "@farvel" : 0.2, last ? null : "farvel3"]); later(LEN("farvel2") + (last && K.navn.kan() ? 1.7 : 0.5), () => (last ? bed() : (lock = 0)));
   }
   function bed() {
     st = "seng"; t = 0; K.pic(null); sleepy(9); const h = K.hero(), d = K.say([0.2, "tak_idag"]); h.play("hug", 1.6); K.fx.hearts(h.headPos(), 12); K.costume({ hat: "nathue" }); K.snd.play("pfft", 0.4);
@@ -31,8 +31,8 @@ export function makeFarvel(K, H) {
   function cancel() { if (st !== "vink") return; slut(); K.say([0.4, "where"]); H.back(); }
   function slut() { st = null; ev = []; H.hush(); K.pic(null); K.dim(0); K.snd.rest(0, 1); K.costume(null); nat.idleSet(); body.classList.remove("bye", "sov"); el.hidden = true; el.classList.remove("in", "nu", "shh"); all((r) => { r.setMood("happy", 1.5); }); for (const k in H.friends) H.friends[k].next = 2; }
   function wake() {
-    if (st !== "sover") return; delete H.mem().sov; H.save(); const spil = H.mode() === "bye"; slut(); K.snd.rest(0, 0.5); K.snd.play("morph", 0.5); if (!spil) { morgen = 1; K.say(["godmorgen"]); all((r) => r.play("stretch", 1.6)); return; }
-    H.cut(); H.back(); K.say([0.5, "godmorgen"]); K.hero().play("cheer", 2); all((r) => r.setMood("joy", 3));
+    if (st !== "sover") return; delete H.mem().sov; H.save(); const spil = H.mode() === "bye"; slut(); K.snd.rest(0, 0.5); K.snd.play("morph", 0.5); if (!spil) { morgen = 1; K.say([K.navn.hej(), "godmorgen"]); all((r) => r.play("stretch", 1.6)); return; }
+    H.cut(); H.back(); K.say([0.5, "@hej", "godmorgen"]); K.hero().play("cheer", 2); all((r) => r.setMood("joy", 3));
   }
   function hush() { const now = performance.now(); if (now - sidst < 3500) return; sidst = now; el.classList.remove("shh"); void el.offsetWidth; el.classList.add("shh"); setTimeout(() => el.classList.remove("shh"), 520); H.hush(); K.say([++shh % 3 ? "shh" : "senere"]); }
   const awake = () => { if (st === "sover" && old()) { wake(); return true; } return false; };

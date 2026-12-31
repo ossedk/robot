@@ -9,7 +9,7 @@ const RND = Math.random, DK = { c: 0x2b303a, r: 0.45, m: 0.2 }, YE = { c: 0xffb8
 const grin = (b, y, z, w, x = 0) => b.add(tube(Array.from({ length: 9 }, (_, i) => { const a = (i / 8 - 0.5) * 2.2; return V(x + sin(a) * w, y - cos(a) * w * 0.7, z); }), w * 0.15, 16, 8), DK);
 const cam2 = () => innerWidth < innerHeight;
 // Fælles for de tre: robotten har en fast plads, tingene kan lægges frem og dukke ned igen, og kameraet får sine punkter fra legen
-class Plads extends Game {
+export class Plads extends Game {
   constructor(K, id) { super(K, id); this.tub = 1; this.big = 0.9; this.near = 9; this.level = 0.1; this.hp = null; }
   get tall() { return cam2(); }
   mk(o, d) { const g = new T.Group(), f = new T.Group(); this.G.add(g); g.add(f); o(f); const t = this.tg(f, 0, 0, { g, r: 0.8, py: 0.9, pr: 1.15, direct: 1, ty: -0.45, y: 0, k0: 1, ...d }); t.on = false; g.visible = false; t.w = new Spring(0, 90, 5); return t; }

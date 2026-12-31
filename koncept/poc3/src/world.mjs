@@ -14,7 +14,7 @@ export const RING = [["count", 1.4, 0xf4d58a], ["color", 0.5, 0xffc0d8], ["shape
 // Fjolleøerne ligger i en ring uden om. Dertil kommer man med prutkraft
 export const RING2 = [["act", 1.2, 0xffd0e4], ["bean", 0.6, 0xd6efa0], ["dress", 2.0, 0xd9ccff], ["hide", 1.0, 0xf4d58a], ["abc", 2.4, 0xbfe3ff], ["most", 0.8, 0xffcfa8], ["feel", 1.8, 0xffe07a], ["spell", 2.8, 0xc8f0dc]];
 // Øerne længst ude: de ekstra lege. Piraternes hav ligger yderst (sidste tal er afstanden fra midten)
-export const RING3 = [["pop", 1.4, 0xffe2a0, -1, 10], ["rulle", 0.8, 0xf6d9a8, 1, 13], ["brand", 1.2, 0xf2c896, -3, 13], ["politi", 0.6, 0xf0d79a, 3, 13], ["tog", 1.6, 0xd9e6b0, -5, 13], ["dans", 1.0, 0xe3d3f5, 5, 13], ["vaerk", 1.3, 0xffd9c2, -7, 10], ["bad", 1.0, 0xffe3b0, 7, 10], ["pirat", 0.9, 0xffe0a0, 0, 13, 106], ["dino", 1.1, 0xf4cf90, 2, 13, 106], ["nat", 1.3, 0xd8d4f8, -2, 13, 106], ["pizza", 0.8, 0xffdcb0, 4, 13, 106]];
+export const RING3 = [["pop", 1.4, 0xffe2a0, -1, 10], ["rulle", 0.8, 0xf6d9a8, 1, 13], ["brand", 1.2, 0xf2c896, -3, 13], ["politi", 0.6, 0xf0d79a, 3, 13], ["tog", 1.6, 0xd9e6b0, -5, 13], ["dans", 1.0, 0xe3d3f5, 5, 13], ["vaerk", 1.3, 0xffd9c2, -7, 10], ["bad", 1.0, 0xffe3b0, 7, 10], ["pirat", 0.9, 0xffe0a0, 0, 13, 106], ["dino", 1.1, 0xf4cf90, 2, 13, 106], ["nat", 1.3, 0xd8d4f8, -2, 13, 106], ["pizza", 0.8, 0xffdcb0, 4, 13, 106], ["navnrak", 1.2, 0xd9d0f5, -4, 13, 106], ["navnbil", 0.9, 0xf7d3a0, 6, 13, 106], ["navnfly", 1.4, 0xcfe9d2, -6, 13, 106]];
 const RAD3 = 92, RAD2 = 66, RAD = 38, top = null, back = null; let plazas = [];
 export function pathD(x, z) { let m = 9; for (const p of plazas) m = min(m, max(0, hypot((x - p.x) / p.k, z - p.z) - p.r)); return m + 0.25 * sin(x * 2.1) * sin(z * 1.7); }
 export function makeWorld(scene) {

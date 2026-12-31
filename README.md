@@ -5,7 +5,7 @@ To spil med de samme robotter. Åbn index.html i roden: den viser to store bille
 | Spil | Adresse | Hvad er det |
 | --- | --- | --- |
 | Eventyr (POC 2) | koncept/poc2/ | Fri leg på de svævende øer med værksted, rum og planeter |
-| Lær og leg (POC 3) | koncept/poc3/ | 30 korte lege med tal, farver, ord og bogstaver |
+| Lær og leg (POC 3) | koncept/poc3/ | 33 korte lege med tal, farver, ord, bogstaver og barnets eget navn |
 
 I begge spil sidder en knap øverst til højre, som skifter til det andet spil: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
 
@@ -66,7 +66,7 @@ Musik og lydeffekter er lavet med ElevenLabs og ligger i koncept/poc2/audio. De 
 
 Læringsspil for 3-årige med robotterne fra POC 2. Åbn koncept/poc3/index.html direkte; alt ligger i den ene fil.
 
-Der er 30 lege: 18 på to sider med ni i hver og tolv ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
+Der er 33 lege: 18 på to sider med ni i hver og femten ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
 
 Side 1:
 
@@ -108,7 +108,7 @@ Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har
 
 Ved hvert nyt spørgsmål hopper robotten hen, hvor den ikke står foran svarene, og kæmpestørrelsen (gaven fra madlegen) virker kun mellem legene. Kameraet beregner selv afstanden i hver leg, så alle svar kan ses på alle skærmformater.
 
-De tolv ekstra lege har gule knapper øverst og tænder ingen lampe:
+De femten ekstra lege har gule knapper øverst og tænder ingen lampe:
 
 - Popcorn (Æ): hvert tryk popper ét majskorn, og stemmen tæller med. Alle svartaster, mellemrum, Enter og pilene virker, så barnet bare kan hamre løs. Til sidst koger vognen over.
 - Rulle på hjul (Ø): Rulle køres kun med piletasterne. Kameraet står stille, han kan ikke falde ned, og andre taster kan ikke forstyrre. Mellemrum får ham til at prutte, og Esc går hjem. På skærm bruges de gule pile, eller man trykker, hvor han skal køre hen. Barnet samler og tæller popcorn til Sille og kører hen til bolden i den rigtige farve.
@@ -120,11 +120,24 @@ De tolv ekstra lege har gule knapper øverst og tænder ingen lampe:
 - Dinosaurerne og gravemaskinen (5): robotten kører gravemaskine og graver 3, 4 eller 5 knogler op, mens stemmen tæller. I et par af bunkerne ligger der en sur sko og en regnorm i stedet. Barnet finder så knoglen, der passer i hullet, vælger den lange eller korte hale og trykker på æg, unge og stor dinosaur i den rigtige rækkefølge. Tre tryk vækker skelettet, og dinosaurens første prut vælter næsten gravemaskinen.
 - Godnat, robot (6): barnet hjælper robotten gennem aftenen: potte, tandbørste, nathue, bamse og lampe. Undervejs lærer det ordene og rækkefølgen, og til sidst ligger robotten i sengen og snorker.
 - Pizzabageren (7): barnet finder det fyld, stemmen siger, lægger det næste i mønsteret, husker to slags fyld, tæller tomater og sætter pizzaen i ovnen. Til sidst lander pizzaen på hovedet af robotten.
+- Navneraketten (8): barnet finder bogstaverne i sit navn ét ad gangen. Så hopper de ombord, der tælles ned, raketten letter, og navnet lyser på nattehimlen.
+- Navneracerbilen (9): robotten kører racerbil, og bogstaverne venter i tre baner. Venstre og højre skifter bane, og pil op eller mellemrum kører. Til sidst får barnet en pokal med sit navn.
+- Navneflyveren (0): barnet finder den flyvemaskine, der trækker dets eget navn. Så blæser et, to eller tre bogstaver væk og skal findes igen, og til sidst skriver flyvemaskinen navnet på himlen med røg.
 - Brandbilen Bruno (O): kør hen til husene og sluk ilden med vand.
 - Politibilen Pip (P): find ællinger og dyr, og kør dem hjem.
 - Toget Futte (Å): saml passagerer op, og kør til stationen i den rigtige farve. Toget bremser selv ved stationen.
 
 De tre biler styres kun med piletasterne, ligesom Rulle.
+
+## Barnets navn
+
+Første gang spillet åbnes, kan en voksen skrive barnets navn. Det kan springes over, og det kan altid rettes på forsiden med knappen med blyanten. Stemmen bruger navnet, når den siger hej og farvel, i omkring halvdelen af rosen, når en leg er klaret, og i de tre navnelege. Uden et navn staver navnelegene til ROBOT.
+
+Navnet gemmes kun i browseren på den enhed, hvor det er skrevet, og sendes ingen steder hen. Navne kan have op til 14 tegn, og legene staver det første navn.
+
+Stemmen kan sige de navne, der er indtalt på forhånd. Til andre navne bruges enhedens egen danske stemme, hvis den har en. Ellers bliver navnet stavet, men ikke sagt. Navneskærmen viser, hvad der gælder.
+
+Et nyt navn tilføjes ved at indtale det med samme stemme og lægge klippet i audio/vox.mp3 med nøglen N_ og navnet med små bogstaver i audio/meta.json. Hele sætninger med navnet er valgfrie og hedder for eksempel nv_0|navn. Andre stavemåder peger på navnet i audio/navne.json. Koden ligger i src/navn.mjs.
 
 ## Farvel, robot
 
@@ -139,7 +152,7 @@ Esc eller den grønne hjemknap fortryder, så længe robotten ikke er på vej i 
 
 ## Figurer og filer
 
-Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet), src/lege7.mjs (badekarret), src/lege8.mjs (piraterne) og src/lege9.mjs (dinosaurerne, godnat og pizzaen). Tøjet ligger i src/toej.mjs.
+Rulle, Sille, Bruno, Pip og Futte er spillets egne figurer. Rulle og Sille ligger i src/rulle.mjs og de tre biler i src/biler.mjs. Legene ligger i src/lege3.mjs (popcorn og Rulle), src/lege4.mjs (bilerne og toget), src/lege5.mjs (dansen), src/lege6.mjs (værkstedet), src/lege7.mjs (badekarret), src/lege8.mjs (piraterne), src/lege9.mjs (dinosaurerne, godnat og pizzaen) og src/lege10.mjs (de tre navnelege). Tøjet ligger i src/toej.mjs.
 
 Fremskridt gemmes i browseren; den gule knap kommer frem, når alle 18 lege er klaret, og starter forfra, men gaverne beholdes.
 

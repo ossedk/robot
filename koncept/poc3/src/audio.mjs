@@ -45,7 +45,10 @@ export class Sound {
   }
   // Musikken og fuglene toner ud, når robotten sover, og ind igen, når den vågner
   rest(v, s = 2) { if (!this.c) return; const t = this.c.currentTime; for (const [g, k] of [[this.themeG, 1], [this.air, 0.22]]) { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v ? 0 : k, t, s); } }
-  hush() { const o = this.vs; this.vq = null; if (o && this.c) { const t = this.c.currentTime; if (t < this.vEnd) { o.g.gain.setTargetAtTime(0, t, 0.03); o.s.stop(t + 0.15); this.vEnd = t; } } }
+  // Enhedens egen danske stemme til navne, der ikke er indtalt. Kun stemmer, der ligger på selve enheden
+  dansk() { try { return window.speechSynthesis?.getVoices().find((v) => /^da/i.test(v.lang) && v.localService) || null; } catch { return null; } }
+  tale(s) { const v = this.dansk(); if (!v || !this.on || document.hidden) return; const u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = 0.95; u.pitch = 1.2; this.duck(0.42, 1); speechSynthesis.speak(u); }
+  hush() { if (window.speechSynthesis?.speaking) speechSynthesis.cancel(); const o = this.vs; this.vq = null; if (o && this.c) { const t = this.c.currentTime; if (t < this.vEnd) { o.g.gain.setTargetAtTime(0, t, 0.03); o.s.stop(t + 0.15); this.vEnd = t; } } }
   right(k = 0) { this.play("right", 0.75, { p: 2 ** (Math.min(k, 7) / 12), j: 0 }); }
   tick() { if (this.vq && this.c && this.c.currentTime > this.vEnd) { const q = this.vq; this.vq = null; if (this.c.currentTime - q.t < 5) this.say(q.n, q); } }
   mute(v) { this.on = !v; if (this.c) this.master.gain.setTargetAtTime(v ? 0 : VOL, this.c.currentTime, 0.05); }
