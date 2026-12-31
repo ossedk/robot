@@ -7,7 +7,7 @@ To spil med de samme robotter. Åbn index.html i roden: den viser to store bille
 | Eventyr (POC 2) | koncept/poc2/ | Fri leg på de svævende øer med værksted, rum og planeter |
 | Lær og leg (POC 3) | koncept/poc3/ | 33 korte lege med tal, farver, ord, bogstaver og barnets eget navn |
 
-I begge spil sidder en knap øverst til højre, som skifter til det andet spil: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
+I begge spil er der en knap, som skifter til det andet spil. I læringsspillet sidder den på forsiden og i vinduet Alle lege: raketten går til eventyret, og klodserne går til læringsspillet. Hvert spil gemmer sine egne fremskridt i browseren, så intet går tabt, når man skifter. På startsiden virker tasterne 1 og 2.
 
 ## Læg spillet på nettet
 
@@ -66,9 +66,16 @@ Musik og lydeffekter er lavet med ElevenLabs og ligger i koncept/poc2/audio. De 
 
 Læringsspil for 3-årige med robotterne fra POC 2. Åbn koncept/poc3/index.html direkte; alt ligger i den ene fil.
 
-Der er 33 lege: 18 på to sider med ni i hver og femten ekstra, som altid ligger fremme. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Man kan altid bladre mellem siderne med den grønne knap yderst til højre i rækken øverst (tasten -).
+På øen er der kun fire store knapper og lyden: Alle lege øverst til venstre, robotten nederst til venstre, næste leg i midten og hop til højre.
 
-Side 1:
+- Alle lege (tasten -) åbner et vindue med fem grupper: Tal og farver, Bogstaver, Fjollerier, Kør selv og Rolleleg. Hver gruppe har fire til otte lege med stort billede og navn. I siden af vinduet ligger også skift til eventyrspillet, tasterne, farvel og, når alle 18 lege med lamper er klaret, start forfra.
+- Robotknappen åbner en lille bakke, hvor man skifter robot, klæder den ud, laver ballade og drejer kameraet.
+
+I vinduet vælger 1 til 5 gruppen, bogstavet på kortet vælger legen, og pile og mellemrum eller Enter virker også. Esc lukker. Grupperne står øverst i src/menu.mjs.
+
+Der er 33 lege: 18 med lamper, delt i to hold med ni i hver, og femten ekstra. Hver færdig leg tænder en lampe og giver en gave, robotten kan have på. Når de ni første lamper lyser, vågner Kæmperobotten og holder fest, og så åbner de ni fjollelege. Når de også er klaret, slår Kæmperobotten Kæmpeprutten, og alle ryger i vejret. Lamperne på øen skifter selv til det hold, den valgte leg hører til.
+
+Hold 1:
 
 | Leg | Barnet lærer |
 | --- | --- |
@@ -82,7 +89,7 @@ Side 1:
 | Tal og raket | Tallene 1 til 10 og nedtælling |
 | Kroppen | Kropsdele |
 
-Side 2, fjollelegene:
+Hold 2, fjollelegene:
 
 | Leg | Barnet lærer | Det sjove |
 | --- | --- | --- |
@@ -98,17 +105,17 @@ Side 2, fjollelegene:
 
 Robotten er med på spas i alle lege: efter nogle af de rigtige svar laver den et af 13 numre (src/spas.mjs), for eksempel prutraket, bukser på hovedet, balloontur, hikke, bananskræl eller numsedans. Numrene kommer aldrig, mens et spørgsmål venter på svar. Trykker man flere gange på robotten, griner den, bøvser den, prutter den og laver til sidst et helt nummer. Til fjolleøerne flyver man med prutkraft.
 
-Barnet trykker på svaret eller løber hen til det. Den store grønne knap (Enter) hopper til næste leg, og ikonerne øverst går direkte til en bestemt leg. Fortællerstemmen stiller spørgsmålet, og højttalerknappen (H) gentager det. Man skal ikke kunne læse.
+Barnet trykker på svaret eller løber hen til det. Den store grønne knap (Enter) hopper til næste leg, og Alle lege går direkte til en bestemt leg. Fortællerstemmen stiller spørgsmålet, og højttalerknappen (H) gentager det. Man skal ikke kunne læse.
 
 Rigtigt svar: stjerne, konfetti, ros fra fortælleren, og vennerne jubler. Forkert svar: tingen siger, hvad den er, og spørgsmålet kommer igen. Efter to forkerte svar, eller når barnet venter længe, vinker det rigtige svar. Man kan ikke tabe. Legene bliver sværere, når de spilles igen, i tre trin.
 
-Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har hvert svar sin egen tast vist på sig, i samme rækkefølge fra venstre mod højre som på skærmen; med få svar er der luft mellem tasterne. I legene med bogstaver er tasten bogstavet selv: tryk K for K. Mellem legene vælger rækken en af de ni lege på siden, - bladrer til den anden side, og på forsiden vælger X, V og N robot. Barnet kan også nøjes med pile (skift svar) og mellemrum (vælg). I tallegen virker taltasterne også.
+Tastatur: nederste række (Z X C V B N M , . -) vælger altid. Midt i en leg har hvert svar sin egen tast vist på sig, i samme rækkefølge fra venstre mod højre som på skærmen; med få svar er der luft mellem tasterne. I legene med bogstaver er tasten bogstavet selv: tryk K for K. Mellem legene vælger rækken en af de ni lege på holdet, - åbner Alle lege, og på forsiden vælger X, V og N robot. Barnet kan også nøjes med pile (skift svar) og mellemrum (vælg). I tallegen virker taltasterne også.
 
-Øvrige taster: pile (gå mellem legene; WASD virker også midt i en leg), mellemrum (hop/op), Shift (ned), Enter (næste leg), H (hør igen), 1-3 (skift robot), G (ballade), J (klæd ud), Q/E og T (kamera), Esc (hjem), L (lyd). Tastaturknappen oppe til højre viser dem med billeder.
+Øvrige taster: pile (gå mellem legene; WASD virker også midt i en leg), mellemrum (hop/op), Shift (ned), Enter (næste leg), H (hør igen), 1-3 (skift robot), G (ballade), J (klæd ud), Q/E og T (kamera), Esc (hjem), L (lyd). Knappen Taster i vinduet Alle lege viser dem med billeder (K).
 
 Ved hvert nyt spørgsmål hopper robotten hen, hvor den ikke står foran svarene, og kæmpestørrelsen (gaven fra madlegen) virker kun mellem legene. Kameraet beregner selv afstanden i hver leg, så alle svar kan ses på alle skærmformater.
 
-De femten ekstra lege har gule knapper øverst og tænder ingen lampe:
+De femten ekstra lege tænder ingen lampe. Tasten i parentes starter legen direkte, når vinduet er lukket:
 
 - Popcorn (Æ): hvert tryk popper ét majskorn, og stemmen tæller med. Alle svartaster, mellemrum, Enter og pilene virker, så barnet bare kan hamre løs. Til sidst koger vognen over.
 - Rulle på hjul (Ø): Rulle køres kun med piletasterne. Kameraet står stille, han kan ikke falde ned, og andre taster kan ikke forstyrre. Mellemrum får ham til at prutte, og Esc går hjem. På skærm bruges de gule pile, eller man trykker, hvor han skal køre hen. Barnet samler og tæller popcorn til Sille og kører hen til bolden i den rigtige farve.
@@ -141,7 +148,7 @@ Et nyt navn tilføjes ved at indtale det med samme stemme og lægge klippet i au
 
 ## Farvel, robot
 
-Farvel er ikke en leg, men en rolig måde at stoppe på. Knappen med den søvnige robot sidder i højre side, når man ikke er midt i en leg.
+Farvel er ikke en leg, men en rolig måde at stoppe på. Knappen med den søvnige robot ligger i vinduet Alle lege.
 
 1. Robotten er træt og beder barnet vinke. Hvert tryk hvor som helst på skærmen, og hver tast, er et vink.
 2. Efter tre vink hopper robotten i seng, siger tak for i dag og falder i søvn. Musikken toner ud, og skærmen bliver mørk. Vinker ingen, minder robotten om det to gange og går så selv i seng.
